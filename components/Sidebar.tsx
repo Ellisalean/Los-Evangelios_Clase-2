@@ -41,7 +41,9 @@ const Sidebar: React.FC<SidebarProps> = ({
               <div className="p-2.5 bg-sky-500 rounded-2xl shadow-lg shadow-sky-100">
                 <BookOpenIcon />
               </div>
-              <h1 className="text-xl font-black tracking-tighter text-slate-800">ACADEMIA</h1>
+              <h1 className="text-xl font-black tracking-tighter text-slate-800 leading-none">
+                Latin Theological Seminary
+              </h1>
             </div>
             <button onClick={() => setIsOpen(false)} className="lg:hidden p-1 text-slate-400 hover:text-slate-800 transition-colors">
               <CloseIcon />

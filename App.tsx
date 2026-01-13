@@ -65,8 +65,8 @@ const App: React.FC = () => {
         setIsOpen={setIsSidebarOpen}
         goToSlide={goToSlide}
       />
-      <main className="flex-1 flex flex-col transition-all duration-300 ease-in-out relative">
-        <header className="h-16 flex items-center px-8 border-b border-slate-50 lg:hidden">
+      <main className="flex-1 flex flex-col transition-all duration-300 ease-in-out relative bg-white">
+        <header className="h-16 flex items-center px-8 border-b border-slate-50 lg:hidden shrink-0 bg-white/80 backdrop-blur-md z-30 sticky top-0">
           <button
             onClick={() => setIsSidebarOpen(true)}
             className="p-2 bg-slate-50 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
@@ -76,11 +76,15 @@ const App: React.FC = () => {
           </button>
         </header>
 
-        <div className="relative flex-1 flex flex-col items-center overflow-y-auto scroll-smooth py-12 px-6 md:px-12 lg:px-20">
-          <div className="w-full max-w-6xl flex items-center justify-center min-h-[70vh]">
+        {/* Global Scroll Container */}
+        <div className="relative flex-1 flex flex-col items-center overflow-y-auto custom-scrollbar scroll-smooth pt-32 pb-48 px-6 md:px-12 lg:px-20">
+          <div className="w-full max-w-7xl flex items-start justify-center min-h-screen pb-20">
              <CurrentSlideComponent key={currentSlideIndex} />
           </div>
+        </div>
 
+        {/* Navigation - Fixed relative to the viewport main area */}
+        <div className="fixed bottom-10 right-10 z-50 pointer-events-auto">
           <NavigationArrows
             onPrev={goToPrevSlide}
             onNext={goToNextSlide}
